@@ -2,6 +2,7 @@ import { useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ReactMarkdown from 'react-markdown';
 import { Note } from '@/hooks/useNotes';
+import { cn } from '@/lib/utils';
 
 interface EditorProps {
   note: Note | null;
@@ -61,15 +62,23 @@ export function Editor({ note, isPreviewMode, onContentChange }: EditorProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
+            className="relative"
           >
             <textarea
               ref={textareaRef}
               value={note.content}
               onChange={(e) => onContentChange(e.target.value)}
               placeholder="Start writing..."
-              className="editor-textarea"
+              className={cn(
+                "editor-textarea",
+                "focus:outline-none focus:ring-2 focus:ring-primary/20 focus:ring-offset-0",
+                "transition-all duration-200"
+              )}
               spellCheck
             />
+            <div className="absolute bottom-4 right-4 bg-secondary/50 text-secondary-foreground text-xs px-2 py-1 rounded-full">
+              {note.content.length} characters
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
