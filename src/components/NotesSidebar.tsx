@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Plus, Trash2 } from 'lucide-react';
+import { X, Plus, Trash2, Search } from 'lucide-react';
 import { Note } from '@/hooks/useNotes';
 import { cn } from '@/lib/utils';
 
@@ -91,8 +91,20 @@ export function NotesSidebar({
               </div>
             </div>
 
+            {/* Search bar */}
+            <div className="p-4 border-b border-sidebar-border">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-sidebar-foreground/50" />
+                <input
+                  type="text"
+                  placeholder="Search notes..."
+                  className="w-full pl-10 pr-4 py-2 bg-sidebar-accent rounded-lg text-sidebar-foreground placeholder:text-sidebar-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/20"
+                />
+              </div>
+            </div>
+
             {/* Notes List */}
-            <div className="overflow-y-auto h-[calc(100%-4rem)]">
+            <div className="overflow-y-auto h-[calc(100%-8rem)]">
               {notes.length === 0 ? (
                 <div className="p-4 text-center text-muted-foreground">
                   <p>No notes yet</p>

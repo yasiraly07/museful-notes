@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Menu, Eye, Pen, Plus, Trash2 } from 'lucide-react';
+import { Menu, Eye, Pen, Plus, Trash2, Save } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
   Tooltip,
@@ -98,6 +98,21 @@ export function FloatingNav({
         </TooltipTrigger>
         <TooltipContent side="top">
           <p>New note</p>
+        </TooltipContent>
+      </Tooltip>
+
+      {/* Save Note */}
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <button
+            className="nav-button"
+            aria-label="Save note"
+          >
+            <Save className="w-5 h-5" />
+          </button>
+        </TooltipTrigger>
+        <TooltipContent side="top">
+          <p>Save note</p>
         </TooltipContent>
       </Tooltip>
 
